@@ -1,6 +1,6 @@
 import sys
 
-# DỮ LIỆU TOÀN CỤC (Để duy trì trạng thái giữa các chức năng)
+
 current_shop_name = ""
 current_description = ""
 discount_codes_list = []
@@ -9,13 +9,12 @@ def input_and_stats():
     global current_shop_name, current_description
     print("\n--- [1] NHẬP DỮ LIỆU & BÁO CÁO THỐNG KÊ ---")
     
-    # Bẫy 1: Tên shop không được rỗng
+    
     shop = input("Nhập tên shop: ").strip()
     if not shop:
         print("=> [Lỗi] Tên shop không được bỏ trống")
         return
 
-    # Bẫy 2: Mô tả không được rỗng
     name = input("Nhập tên sản phẩm: ").strip()
     desc = input("Nhập mô tả sản phẩm: ").strip()
     if not desc:
@@ -25,21 +24,18 @@ def input_and_stats():
     cat = input("Nhập danh mục: ").strip()
     keywords_raw = input("Nhập danh sách từ khóa (cách nhau bởi dấu phẩy): ")
 
-    # Lưu dữ liệu vào biến toàn cục để các chức năng sau sử dụng
     current_shop_name = shop
     current_description = desc
 
-    # Xử lý từ khóa
     keyword_list = [k.strip() for k in keywords_raw.split(',') if k.strip()]
     
-    # IN BÁO CÁO THỐNG KÊ
     print("\n" + "="*40)
     print(f"1. Tên shop (Strip): {shop}")
     print(f"2. Tên sản phẩm (Title): {name.title()}")
     print(f"3. Độ dài mô tả: {len(desc)} ký tự")
     print(f"4. Danh mục (Lowercase): {cat.lower()}")
     print(f"5. Số lượng từ khóa: {len(keyword_list)}")
-    print(f"6. Mô tả (Lower): {desc.lower()[:50]}...") # In thử 50 ký tự
+    print(f"6. Mô tả (Lower): {desc.lower()[:50]}...")
     print(f"7. Mô tả (Upper): {desc.upper()[:50]}...")
     print("="*40)
 
@@ -50,7 +46,6 @@ def normalize_shop():
 
     print(f"\nTên shop ban đầu: \"{current_shop_name}\"")
     
-    # Quy tắc: Strip -> Lower -> Replace space with '-' -> Prefix 'shop-'
     temp_name = current_shop_name.lower().replace(" ", "-")
     
     if not temp_name.startswith("shop-"):
@@ -64,7 +59,6 @@ def validate_discount():
     print("\n--- [3] KIỂM TRA MÃ GIẢM GIÁ ---")
     code = input("Mời bạn nhập mã giảm giá: ").strip()
 
-    # Các trạm kiểm soát (Validation Logic)
     if not code:
         print("=> [Lỗi] Mã không được rỗng")
         return
@@ -83,8 +77,7 @@ def validate_discount():
     if not code.startswith("SALE"):
         print("=> [Lỗi] Mã phải bắt đầu bằng chuỗi 'SALE'")
         return
-
-    # Nếu vượt qua tất cả
+    
     print("=> Mã giảm giá hợp lệ")
     discount_codes_list.append(code)
     print(f"Danh sách mã hiện tại: {discount_codes_list}")
@@ -122,12 +115,10 @@ def main():
         
         choice = input("> Mời bạn chọn chức năng (1-5): ").strip()
 
-        # Bẫy 4: Kiểm tra nhập không phải là số
         if not choice.isdigit():
             print("\n=> [Lỗi] Lựa chọn không hợp lệ, vui lòng nhập số!")
             continue
 
-        # Bẫy 3: Nhập số ngoài khoảng 1-5
         if choice == '1':
             input_and_stats()
         elif choice == '2':
