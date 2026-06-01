@@ -8,25 +8,25 @@ def process_video_info():
     """Chức năng 1: Nhập và phân tích thông tin video (Đã tích hợp bẫy lỗi 1 & 2)"""
     print("\n--- NHẬP THÔNG TIN VIDEO ---")
     
-    # Nhập và kiểm tra tài khoản
+    
     username = input("Nhập tên tài khoản người đăng: ")
     if not username.strip():
         print("Tên tài khoản không được rỗng")
-        return # Thoát hàm ngay lập tức
+        return 
 
     title = input("Nhập tiêu đề video: ")
     
-    # Nhập và kiểm tra mô tả
+    
     description = input("Nhập mô tả video: ")
     if not description.strip():
         print("Mô tả video không được rỗng")
-        return # Thoát hàm ngay lập tức
+        return 
 
     hashtags_input = input("Nhập danh sách hashtag (cách nhau bởi dấu phẩy): ")
 
     print("\nĐang xử lý dữ liệu...\n")
 
-    # --- XỬ LÝ CHUỖI ---
+    
     clean_username = username.strip()
     clean_title = title.strip().title()
     clean_description = description.strip()
@@ -41,7 +41,7 @@ def process_video_info():
     desc_lower = clean_description.lower()
     desc_upper = clean_description.upper()
 
-    # --- IN BÁO CÁO THỐNG KÊ ---
+    
     print("==================================================")
     print("               BÁO CÁO THỐNG KÊ                   ")
     print("==================================================")
@@ -78,7 +78,6 @@ def validate_hashtag():
     print("\n--- KIỂM TRA TÍNH HỢP LỆ CỦA HASHTAG ---")
     raw_hashtag = input("Nhập hashtag cần kiểm tra: ").strip()
 
-    # Các trạm kiểm soát (Guard Clauses)
     if not raw_hashtag:
         print("[Lỗi] Hashtag không được rỗng.")
         return 
@@ -98,7 +97,6 @@ def validate_hashtag():
             print(f"[Lỗi] Ký tự '{char}' không hợp lệ. Hashtag chỉ nên sử dụng chữ cái, chữ số hoặc dấu gạch dưới (_).")
             return
 
-    # Nếu hợp lệ
     print("\nHashtag hợp lệ")
     current_video_hashtags.append(raw_hashtag)
     print(f"-> Đã thêm '{raw_hashtag}' vào danh sách video.")
@@ -127,13 +125,8 @@ def replace_keyword_in_description():
         print(f"\n[Thông báo] Không tìm thấy từ khóa '{search_keyword}' trong mô tả video.\n")
 
 
-# ==========================================
-# HÀM ĐIỀU KHIỂN LUỒNG CHÍNH (MAIN PROGRAM)
-# ==========================================
-
 def main():
     while True:
-        # Giao diện Menu
         print("+==================================================+")
         print("|        HỆ THỐNG QUẢN LÝ NỘI DUNG TIKTOK          |")
         print("+==================================================+")
@@ -146,12 +139,10 @@ def main():
         
         choice = input("> Mời bạn chọn chức năng (1-5): ").strip()
 
-        # --- VÁ BẪY 4: Kiểm tra xem có phải là số nguyên không ---
         if not choice.isdigit():
             print("\n[Lỗi] Lựa chọn không hợp lệ. Vui lòng chỉ nhập số nguyên!\n")
             continue
 
-        # --- ĐIỀU HƯỚNG CHỨC NĂNG ---
         if choice == '1':
             process_video_info()
         elif choice == '2':
@@ -161,14 +152,10 @@ def main():
         elif choice == '4':
             replace_keyword_in_description()
         elif choice == '5':
-            # --- CHỨC NĂNG 5: KẾT THÚC CHƯƠNG TRÌNH ---
             print("\nThoát chương trình")
             sys.exit(0) 
         else:
-            # --- VÁ BẪY 3: Là số nguyên, nhưng nằm ngoài khoảng 1-5 ---
             print("\n[Lỗi] Lựa chọn không nằm trong khoảng từ 1 đến 5. Vui lòng nhập lại!\n")
 
-
-# Khởi chạy chương trình
 if __name__ == "__main__":
     main()
